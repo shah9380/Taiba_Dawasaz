@@ -1,0 +1,244 @@
+// ion-header, ion-toolbar {
+//   --background: transparent;
+//   box-shadow: none !important;
+//   border: none;
+// }
+
+// /* Toolbar container for flex layout */
+// .toolbar-container {
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   padding: 0 10px;
+// }
+
+// /* Search bar styles */
+// .search-wrapper {
+//   position: relative;
+//   flex-grow: 1;
+//   margin-right: 10px;
+// }
+
+// ion-searchbar {
+//   --background: #fff;
+//   --border-radius: 20px;
+//   --placeholder-color: #999;
+//   --icon-color: #999;
+//   height: 36px;
+// }
+
+// .search-popup {
+//   position: absolute;
+//   top: 42px;
+//   left: 0;
+//   right: 0;
+//   background: #fff;
+//   border-radius: 10px;
+//   box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+//   z-index: 10;
+// }
+
+// /* Cart button & badge */
+// .cart-btn {
+//   position: relative;
+// }
+
+// .cart-btn ion-badge {
+//   position: absolute;
+//   top: 0;
+//   right: 0;
+//   font-size: 12px;
+// }
+
+// /* Curved header */
+// .curved-header {
+//   background: #0e3635;
+//   color: #c9de7f;
+//   padding: 10px 0 90px 0;
+//   text-align: center;
+//   clip-path: ellipse(55% 100% at 50% 0);
+// }
+
+// .location-label {
+//   font-size: 12px;
+//   opacity: 0.8;
+//   margin: 0;
+// }
+
+// .location-text {
+//   margin: 0;
+//   font-weight: 700;
+//   font-size: 18px;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+// }
+
+// .location-text ion-icon {
+//   margin-left: 5px;
+//   font-size: 18px;
+//   color: #a6d36f;
+// }
+
+// /* Category tabs */
+// .category-tabs {
+//   display: flex;
+//   justify-content: space-around;
+//   margin-top: 20px;
+//   padding: 0 10px;
+// }
+
+// .category-tab {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   cursor: pointer;
+// }
+
+// .circle-icon {
+//   width: 70px;
+//   height: 70px;
+//   border-radius: 50%;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   position: relative;
+//   font-size: 32px;
+//   color: #4a4a4a;
+//   margin-bottom: 6px;
+// }
+
+// .circle-icon.meats { background-color: #fdefd3; }
+// .circle-icon.vege { background-color: #d9edc2; }
+// .circle-icon.fruits { background-color: #fac6c6; }
+// .circle-icon.breads { background-color: #f6d9b8; }
+
+// .snow-icon {
+//   position: absolute;
+//   bottom: 6px;
+//   right: 6px;
+//   font-size: 14px;
+//   color: #4fc3f7;
+// }
+
+// .category-tab span {
+//   font-weight: 600;
+//   font-size: 14px;
+//   color: #222;
+// }
+
+// /* Carousel styles */
+// .carousel-container {
+//   overflow-x: auto;
+//   overflow-y: hidden;
+//   padding: 20px 0;
+//   margin-top: 10px;
+//   scrollbar-width: none; /* Firefox */
+// }
+
+// .carousel-container::-webkit-scrollbar {
+//   display: none; /* Chrome, Safari */
+// }
+
+// .carousel-scroll {
+//   display: flex;
+//   gap: 15px;
+//   padding: 0 10px;
+//   min-width: 100%;
+// }
+
+// .carousel-scroll .category-tab {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   cursor: pointer;
+//   flex-shrink: 0;
+//   min-width: max-content;
+// }
+
+// .container {
+//   font-family: 'Inter', sans-serif;
+//   padding: 20px;
+//   background: #f5f7f3;
+// }
+
+// /* SEARCH BAR */
+// .search-bar {
+//   display: flex;
+//   align-items: center;
+//   background: #fff;
+//   padding: 10px 14px;
+//   border-radius: 30px;
+//   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+// }
+
+// .search-bar input {
+//   border: none;
+//   outline: none;
+//   flex: 1;
+//   font-size: 15px;
+// }
+
+// /* LOCATION */
+// .location {
+//   margin-top: 15px;
+//   text-align: center;
+// }
+
+// .location p {
+//   margin: 0;
+//   color: #777;
+// }
+
+// .location h3 {
+//   margin: 0;
+//   font-size: 18px;
+//   font-weight: 700;
+// }
+
+// /* SEMICIRCLE WRAPPER */
+// .semi-wrapper {
+//   margin-top: 5px;
+//   position: relative;
+//   height: 180px
+// }
+
+
+* {
+  box-sizing: border-box;
+}
+.curve-container {
+  width: 100%;
+  height: 220px;
+  background: rgb(28,56,26);
+  border-bottom-left-radius: 38%;
+  border-bottom-right-radius: 38%;
+  position: relative;
+}
+
+.arc-carousel {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 495px;   /* arc width */
+  height: 180px;  /* arc radius */
+  position: relative;
+}
+
+.item {
+  width: 70px;
+  height: 70px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  transition: transform 0.4s;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.3);
+}
+
+
+
+

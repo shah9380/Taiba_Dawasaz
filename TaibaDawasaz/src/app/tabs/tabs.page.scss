@@ -1,0 +1,18 @@
+ion-tab-bar {
+  position: absolute;
+  bottom: 20px;               // moves it up from the bottom
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;                 // width to match screenshot
+  height: 60px;
+  border-radius: 30px;        // fully rounded
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  padding: 0 5px;
+  border: none;               // remove default ionic border
+}
+
+ion-tab-button {
+  --color: #4a4a4a;           // icon color
+  --color-selected: #232323;  // active icon color
+}

@@ -1,0 +1,62 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.circle_1{
+  width: 800px;
+  height: 800px;
+  background-color: #023b00;
+  border-radius: 50%;
+  position: absolute;
+  top: -28%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(var(--circle-rotation, 0deg));
+  // animation: rotateLinear 20s linear infinite;
+  touch-action: none;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.circle_1.dragging {
+  animation: none;
+  cursor: grabbing;
+}
+
+.clock-number {
+  position: absolute;
+  width: 8%;
+  height: 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  color: #030303;
+  border-radius: 50%;
+  background-color: rgba(255, 217, 92, 0.782);
+  /* Position around circle and counter-rotate to keep upright */
+  /* For 24 hours: 360/24 = 15 degrees each */
+  transform: rotate(calc(var(--position) * 15deg)) translateY(-400px) rotate(calc(var(--position) * -15deg - var(--circle-rotation, 0deg)));
+}
+
+@keyframes counterSpinText {
+  from {
+    transform: rotate(calc(var(--position) * 30deg)) translateY(-100px) rotate(calc(var(--position) * -30deg + 0deg));
+  }
+  to {
+    transform: rotate(calc(var(--position) * 30deg)) translateY(-100px) rotate(calc(var(--position) * -30deg - 360deg));
+  }
+}
+
+@keyframes rotateLinear {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}

@@ -1,0 +1,12 @@
+<div class="header">
+  <!-- Header content will be populated dynamically -->
+</div>
+
+<section class="slider-section">
+  <div class="wheel">
+    <div class="wheel__card" *ngFor="let card of doubledCards">
+      <ion-icon [name]="card.icon" class="wheel-icon" [ngClass]="card.class"></ion-icon>
+      <span class="card-label">{{ card.label }}</span>
+    </div>
+  </div>
+</section>
