@@ -1,0 +1,96 @@
+<div class="search-container" #dropdownContainer>
+  <div style="display: flex; align-items: center;justify-content: space-between;gap: 20px;">
+  <div class="search-input-wrapper" style="flex-grow: 1; position: relative;">
+    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+
+    <input
+      #searchInput
+      type="text"
+      class="search-input"
+      [(ngModel)]="searchQuery"
+      (input)="onSearchInput($event)"
+      (focus)="onSearchFocus()"
+      (blur)="onSearchBlur()"
+      (keyup.enter)="performSearch()"
+      placeholder="Search items...">
+
+    <button
+      *ngIf="searchQuery.length > 0"
+      class="clear-btn"
+      (click)="searchQuery = ''; onSearchInput({ target: { value: '' } })">
+      ✕
+    </button>
+  </div>
+  <div style="width: 36.8px;height: 36.8px;background-color: rgb(255, 255, 255);border-radius: 50%;display: flex;align-items: center;justify-content: center;box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);border: 2px solid transparent;">
+    <img class="cart_icon" style="height: 20px;width: 20px;" src="../../assets/icon/shopping-cart.png" alt="cart_icon">
+  </div>
+  </div>
+
+  <!-- Dropdown with search results -->
+  <div class="dropdown" *ngIf="isDropdownOpen && (filteredItems.length > 0 || filteredSuggestions.length > 0)">
+
+    <!-- Sample Items Section -->
+    <div *ngIf="filteredItems.length > 0" class="items-section">
+      <div class="dropdown-header">
+        <span>Items</span>
+      </div>
+      <div class="items-grid">
+        <div class="item-card" *ngFor="let item of filteredItems" (click)="selectItem(item)">
+          <div class="item-image-wrapper">
+            <img [src]="item.image" [alt]="item.name" class="item-image">
+          </div>
+          <div class="item-name">{{ item.name }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search History Section -->
+    <div *ngIf="filteredSuggestions.length > 0" class="history-section">
+      <div class="dropdown-header" *ngIf="searchHistory.length > 0 && searchQuery.length === 0">
+        <span>Recent Searches</span>
+        <button class="clear-history-btn" (click)="clearHistory()">Clear All</button>
+      </div>
+
+      <div class="dropdown-content">
+        <div class="suggestion-item" *ngFor="let suggestion of filteredSuggestions">
+          <svg class="history-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+
+          <span
+            class="suggestion-text"
+            (click)="selectSuggestion(suggestion)">
+            {{ suggestion }}
+          </span>
+
+          <button
+            class="remove-btn"
+            (click)="removeHistoryItem(suggestion, $event)"
+            title="Remove from history">
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="dropdown" *ngIf="isDropdownOpen && filteredSuggestions.length === 0 && searchQuery.length > 0">
+    <div class="empty-state">
+      <p>No results found for "{{ searchQuery }}"</p>
+    </div>
+  </div>
+  <div class="location-display-wrapper">
+    <div class="location-label"><label for="location">current location</label></div>
+    <div class="location-info">
+      <p class="location-text" id="location">Darga Pura, Bidar</p>
+      <svg class="location-icon" fill="#eafd8e" viewBox="0 0 50 50" version="1.2" baseProfile="tiny" xmlns="http://www.w3.org/2000/svg" overflow="inherit" stroke="#eafd8e"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M32.517 48.107l-7.072-21.107h-22.983l44.198-24.804z"></path></g></svg>
+    </div>
+
+
+  </div>
+</div>

@@ -1,15 +1,20 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular/standalone';
-import { ExploreContainerComponent } from '../explore-container/explore-container.component';
-import { CurvedCarouselComponent } from "../curved-carousel/curved-carousel.component";
+import { SearchBarComponent } from '../search-bar/search-bar.component';
+import { CardItem, ItemCardComponent } from "../item-card/item-card.component";
 
 @Component({
   selector: 'app-tab2',
   templateUrl: 'tab2.page.html',
   styleUrls: ['tab2.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, ExploreContainerComponent, CurvedCarouselComponent]
+  imports: [SearchBarComponent, ItemCardComponent]
 })
 export class Tab2Page implements OnInit, OnDestroy {
+onItemClick($event: CardItem) {
+throw new Error('Method not implemented.');
+}
+onFavorite($event: CardItem) {
+throw new Error('Method not implemented.');
+}
   private circle: HTMLElement | null = null;
   private touchStartX = 0;
   private lastX = 0;
@@ -21,7 +26,8 @@ export class Tab2Page implements OnInit, OnDestroy {
   private autoRotationId: any = null;
   private lastInteractionTime = Date.now();
 
-  constructor() {}
+  constructor() {
+  }
 
   ngOnInit() {
     this.circle = document.querySelector('.circle_1');
@@ -35,6 +41,7 @@ export class Tab2Page implements OnInit, OnDestroy {
     // Start auto-rotation timer after 3 seconds
     //this.startAutoRotationTimer();
   }
+
 
   onTouchStart(e: any) {
     this.handleTouchStart(e);
