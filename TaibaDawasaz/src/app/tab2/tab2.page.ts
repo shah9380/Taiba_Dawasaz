@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { SearchBarComponent } from '../search-bar/search-bar.component';
 import { CardItem, ItemCardComponent } from "../item-card/item-card.component";
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-tab2',
@@ -26,7 +27,7 @@ throw new Error('Method not implemented.');
   private autoRotationId: any = null;
   private lastInteractionTime = Date.now();
 
-  constructor() {
+  constructor(private router: Router) {
   }
 
   ngOnInit() {
@@ -214,6 +215,7 @@ throw new Error('Method not implemented.');
 
     this.autoRotationId = requestAnimationFrame(autoRotate);
   }
+
 
   ngOnDestroy() {
     if (this.circle) {

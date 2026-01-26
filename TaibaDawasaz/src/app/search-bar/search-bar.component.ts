@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef, HostListener } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, HostListener, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -15,6 +15,8 @@ interface SearchItem {
   imports: [CommonModule, FormsModule]
 })
 export class SearchBarComponent implements OnInit {
+  @Input() isLocationNeeded: boolean = true;
+  @Input() isBackgroundColorNeeded: boolean = false;
   searchQuery: string = '';
   searchHistory: string[] = [];
   filteredSuggestions: string[] = [];

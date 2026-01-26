@@ -9,12 +9,12 @@ export const routes: Routes = [
       {
         path: 'home',
         loadComponent: () =>
-          import('../tab1/tab1.page').then((m) => m.Tab1Page),
+          import('../tab2/tab2.page').then((m) => m.Tab2Page),
       },
       {
         path: 'wishlist',
         loadComponent: () =>
-          import('../tab2/tab2.page').then((m) => m.Tab2Page),
+          import('../tab1/tab1.page').then((m) => m.Tab1Page),
       },
       {
         path: 'cart',

@@ -37,4 +37,6 @@
 @import '@ionic/angular/css/palettes/dark.system.css';
 body {
   background-color: #f1f1f1;
+  text-rendering: optimizeLegibility;
+  color: black;
 }
